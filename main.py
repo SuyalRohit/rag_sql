@@ -7,10 +7,9 @@ load_dotenv()
 
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
-def ask_sql(question):
+def run_sql_rag(question):
     schema = get_schema()
 
-    # Step 1: Generate SQL
     prompt = f"""
 You are a SQL expert.
 
@@ -34,20 +33,15 @@ Question:
     sql_query = response.choices[0].message.content.strip()
     sql_query = clean_sql(sql_query)
 
-    # DEBUG: see generated SQL
     print("\nGenerated SQL:\n", sql_query)
 
-    # Step 2: Validate
     if not sql_query.lower().startswith("select"):
         raise Exception("Only SELECT queries allowed")
 
-    # Step 3: Execute
     result = run_query(sql_query)
 
-    # DEBUG (KEEP THIS — useful later)
     print("\nRaw Result:\n", result)
 
-    # Step 4: Convert to user-friendly answer (LLM)
     explain_prompt = f"""
 You are a helpful assistant.
 

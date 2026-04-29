@@ -1,7 +1,7 @@
-from main import ask_sql
+from main import run_sql_rag
 
 question = "How many customers are active?"
 
-result = ask_sql(question)
+result = run_sql_rag(question)
 
 print("\nFinal Answer:", result)
